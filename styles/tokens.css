@@ -1,0 +1,186 @@
+/* ============================================================================
+   EPHEMERIS — Design System for a Space Trading & Logistics Simulation
+   ----------------------------------------------------------------------------
+   tokens.css — the single source of truth.
+   Direction: "Sodium Terminal" — a warm sodium-amber signal on a cold void.
+   Everything downstream (base, components, product UI) derives from here.
+   Change a value once; the whole instrument re-calibrates.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------ *
+   * 1. STRUCTURE — the void and the hull                                *
+   * The interface is built in layers, coldest/darkest at the back.      *
+   * ------------------------------------------------------------------ */
+  --void:            #0A0D12;   /* app background, deepest layer        */
+  --void-raised:     #0D1219;   /* subtle lift off the void             */
+  --hull:            #10141B;   /* panel surface — the default material */
+  --hull-raised:     #151B24;   /* panel headers, popovers, raised chips */
+  --deck:            #1B222D;   /* row hover, inset wells                */
+  --deck-active:     #222B38;   /* pressed / selected surface           */
+
+  /* Rules — hairlines are the primary structural device                */
+  --rule-faint:      #171D26;   /* barely-there seams inside a panel    */
+  --rule:            #232A35;   /* default 1px divider                   */
+  --rule-strong:     #313B49;   /* emphasised edge, focused container    */
+
+  /* ------------------------------------------------------------------ *
+   * 2. TEXT — a cool white ramp                                         *
+   * ------------------------------------------------------------------ */
+  --text:            #E6EAF1;   /* primary                              */
+  --text-dim:        #99A2B0;   /* secondary / supporting               */
+  --text-faint:      #616B7A;   /* labels, captions, units              */
+  --text-ghost:      #3E4653;   /* disabled, placeholder                */
+  --text-on-signal:  #120C02;   /* text on a filled amber surface       */
+
+  /* ------------------------------------------------------------------ *
+   * 3. SIGNAL — the brand accent. Warm sodium amber.                    *
+   * Rule of use: SIGNAL means "interactive" or "value".                 *
+   * It is never a status. Status has its own hues (below).              *
+   * ------------------------------------------------------------------ */
+  --signal:          #E8A13C;   /* primary accent                       */
+  --signal-bright:   #FFC46B;   /* hover / focus highlight              */
+  --signal-dim:      #A9762C;   /* pressed / muted                      */
+  --signal-tint:     rgba(232, 161, 60, 0.12);  /* fill wash            */
+  --signal-tint-2:   rgba(232, 161, 60, 0.06);  /* faint wash           */
+  --signal-line:     rgba(232, 161, 60, 0.34);  /* tinted border        */
+  --signal-glow:     rgba(232, 161, 60, 0.18);  /* used sparingly       */
+
+  /* ------------------------------------------------------------------ *
+   * 4. TELEMETRY — semantic status hues.                                *
+   * These describe the state of the world, never interactivity.         *
+   * ------------------------------------------------------------------ */
+  --nominal:         #46C88C;   /* online, profit, go, on-schedule      */
+  --nominal-tint:    rgba(70, 200, 140, 0.13);
+  --nominal-line:    rgba(70, 200, 140, 0.34);
+
+  --info:            #5AC0E8;   /* live data, informational, tracked    */
+  --info-tint:       rgba(90, 192, 232, 0.13);
+  --info-line:       rgba(90, 192, 232, 0.34);
+
+  --caution:         #F2C94C;   /* advisory, degraded, delayed          */
+  --caution-tint:    rgba(242, 201, 76, 0.13);
+  --caution-line:    rgba(242, 201, 76, 0.34);
+
+  --critical:        #F0625A;   /* danger, loss, offline, hostile       */
+  --critical-tint:   rgba(240, 98, 90, 0.13);
+  --critical-line:   rgba(240, 98, 90, 0.34);
+
+  /* ------------------------------------------------------------------ *
+   * 5. DATA-VIZ — categorical palette for charts & analytics.           *
+   * Kept OUT of the chrome so the *interface* stays warm while *data*    *
+   * can use a fuller spectrum. Ordered by first-use priority.           *
+   * ------------------------------------------------------------------ */
+  --viz-1:  #E8A13C;   /* amber   */
+  --viz-2:  #5AC0E8;   /* cyan    */
+  --viz-3:  #46C88C;   /* green   */
+  --viz-4:  #B692E6;   /* violet  */
+  --viz-5:  #F0625A;   /* coral   */
+  --viz-6:  #E8D24C;   /* yellow  */
+  --viz-7:  #6E8BF0;   /* blue    */
+  --viz-8:  #E87CA6;   /* pink    */
+  --viz-grid:   rgba(255, 255, 255, 0.05);   /* chart gridlines         */
+  --viz-axis:   rgba(255, 255, 255, 0.14);   /* chart axes              */
+
+  /* ------------------------------------------------------------------ *
+   * 6. TYPOGRAPHY                                                        *
+   * Saira  — signage & labels (uppercase, tracked). The aerospace voice.*
+   * Plex Sans — UI & prose. Engineered legibility.                      *
+   * Plex Mono — every number. Instrument readouts, coordinates, codes.  *
+   * ------------------------------------------------------------------ */
+  --font-display: 'Saira', 'Segoe UI', system-ui, sans-serif;
+  --font-sans:    'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono:    'IBM Plex Mono', ui-monospace, 'Cascadia Mono', 'Consolas', monospace;
+
+  /* Type scale — dense, tuned for a professional instrument (px)        */
+  --fs-micro: 10px;   /* micro labels, letter-spaced                     */
+  --fs-tiny:  11px;   /* table micro text, captions                      */
+  --fs-xs:    12px;   /* labels, secondary UI                            */
+  --fs-sm:    13px;   /* BASE — body & default control text              */
+  --fs-md:    14px;
+  --fs-lg:    16px;
+  --fs-xl:    20px;
+  --fs-2xl:   26px;
+  --fs-3xl:   34px;   /* hero readouts                                   */
+  --fs-4xl:   46px;
+
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  --lh-solid:  1;
+  --lh-tight:  1.15;
+  --lh-snug:   1.35;
+  --lh-normal: 1.55;
+
+  --track-label:  0.14em;   /* uppercase micro labels                   */
+  --track-wide:   0.06em;
+  --track-tight: -0.01em;
+
+  /* ------------------------------------------------------------------ *
+   * 7. SPACE — 4px base, tight increments for dense zones               *
+   * ------------------------------------------------------------------ */
+  --sp-1:  2px;
+  --sp-2:  4px;
+  --sp-3:  6px;
+  --sp-4:  8px;
+  --sp-5:  12px;
+  --sp-6:  16px;
+  --sp-7:  20px;
+  --sp-8:  24px;
+  --sp-9:  32px;
+  --sp-10: 40px;
+  --sp-11: 48px;
+  --sp-12: 64px;
+
+  /* ------------------------------------------------------------------ *
+   * 8. FORM — radius, borders, control sizing                           *
+   * Small radius = machined hardware, not a toy and not brutalist.      *
+   * ------------------------------------------------------------------ */
+  --r-none: 0;
+  --r-sm:   2px;
+  --r-md:   3px;   /* default                                           */
+  --r-lg:   5px;
+  --r-pill: 999px;
+
+  --bw: 1px;       /* the one true hairline                             */
+
+  --control-h-sm: 24px;
+  --control-h:    30px;   /* default                                    */
+  --control-h-lg: 38px;
+
+  --panel-header-h: 34px;
+  --seam: 1px;            /* the gap between docked panels               */
+
+  /* ------------------------------------------------------------------ *
+   * 9. ELEVATION — restrained on dark. Depth via rules + faint shadow.  *
+   * ------------------------------------------------------------------ */
+  --shadow-panel: 0 1px 0 rgba(0, 0, 0, 0.35), 0 4px 14px rgba(0, 0, 0, 0.30);
+  --shadow-pop:   0 10px 30px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --shadow-inset: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  --focus-ring:   0 0 0 1px var(--void), 0 0 0 2.5px var(--signal);
+
+  /* ------------------------------------------------------------------ *
+   * 10. MOTION — snappy, never floaty. Feel = instant + precise.        *
+   * ------------------------------------------------------------------ */
+  --ease:        cubic-bezier(0.2, 0.6, 0.2, 1);   /* default ease-out  */
+  --ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+  --dur-press: 80ms;    /* button depress                               */
+  --dur-hover: 120ms;   /* hover shifts                                 */
+  --dur-move:  180ms;   /* general transitions                          */
+  --dur-panel: 340ms;   /* panel boot reveal                            */
+
+  /* ------------------------------------------------------------------ *
+   * 11. STACKING                                                        *
+   * ------------------------------------------------------------------ */
+  --z-base:    0;
+  --z-sticky:  100;
+  --z-overlay: 200;
+  --z-popover: 300;
+  --z-toast:   400;
+
+  /* Ambient — a very faint scanline/grain the whole console sits on.    */
+  --grain: repeating-linear-gradient(
+      0deg, rgba(255, 255, 255, 0.014) 0 1px, transparent 1px 3px);
+}

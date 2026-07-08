@@ -1,0 +1,147 @@
+/* ============================================================================
+   EPHEMERIS — showcase.css
+   Layout for the documentation page ONLY. Not part of the shippable system.
+   ========================================================================== */
+
+/* ---- App shell: sticky masthead + TOC sidebar + content ---- */
+.masthead {
+  position: sticky; top: 0; z-index: var(--z-sticky);
+  display: flex; align-items: center; gap: var(--sp-6);
+  height: 46px; padding: 0 var(--sp-6);
+  background: rgba(10, 13, 18, 0.86); backdrop-filter: blur(12px);
+  border-bottom: var(--bw) solid var(--rule);
+}
+.masthead__brand { display: flex; align-items: center; gap: var(--sp-4); }
+.masthead__mark {
+  width: 26px; height: 26px; display: grid; place-items: center;
+  color: var(--void); background: linear-gradient(var(--signal-bright), var(--signal));
+  border-radius: var(--r-md); font-family: var(--font-display); font-weight: var(--fw-bold);
+}
+.masthead__name { font-family: var(--font-display); font-weight: var(--fw-semibold); letter-spacing: var(--track-wide); text-transform: uppercase; font-size: var(--fs-sm); }
+.masthead__name span { color: var(--text-faint); font-weight: var(--fw-regular); }
+.masthead__stat { display: flex; align-items: baseline; gap: var(--sp-3); font-family: var(--font-mono); font-size: var(--fs-tiny); }
+.masthead__stat .label { display: inline; }
+
+.layout { display: grid; grid-template-columns: 208px 1fr; align-items: start; }
+
+.toc {
+  position: sticky; top: 46px; align-self: start;
+  height: calc(100vh - 46px); overflow: auto;
+  padding: var(--sp-7) var(--sp-5);
+  border-right: var(--bw) solid var(--rule);
+}
+.toc__group { margin-bottom: var(--sp-7); }
+.toc__group > .label { display: block; margin-bottom: var(--sp-4); padding: 0 var(--sp-4); }
+.toc a {
+  display: flex; align-items: center; gap: var(--sp-3);
+  padding: var(--sp-2) var(--sp-4); border-radius: var(--r-md);
+  font-size: var(--fs-xs); color: var(--text-dim);
+}
+.toc a::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--rule-strong); }
+.toc a:hover { background: var(--deck); color: var(--text); }
+.toc a:hover::before { background: var(--signal); }
+
+.content { padding: var(--sp-9) var(--sp-10); max-width: 1180px; }
+
+/* ---- Section framing ---- */
+.section { margin-bottom: var(--sp-12); scroll-margin-top: 62px; }
+.section__head { margin-bottom: var(--sp-7); padding-bottom: var(--sp-4); border-bottom: var(--bw) solid var(--rule); }
+.section__eyebrow { display: flex; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-4); }
+.section__eyebrow .idx { font-family: var(--font-mono); font-size: var(--fs-tiny); color: var(--signal); }
+.section__eyebrow .rule { flex: 1; height: 1px; background: var(--rule); }
+.section h2 { font-size: var(--fs-2xl); font-weight: var(--fw-semibold); }
+.section__lede { margin-top: var(--sp-3); max-width: 64ch; color: var(--text-dim); font-size: var(--fs-md); }
+
+.subhead { display: block; margin: var(--sp-8) 0 var(--sp-5); }
+
+/* ---- Generic demo scaffolding ---- */
+.demo-grid { display: grid; gap: var(--sp-5); }
+.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cluster { display: flex; flex-wrap: wrap; gap: var(--sp-4); align-items: center; }
+.stack { display: flex; flex-direction: column; gap: var(--sp-5); }
+
+/* A framed swatch of a demo, with a caption. */
+.spec { background: var(--void-raised); border: var(--bw) solid var(--rule); border-radius: var(--r-md); padding: var(--sp-6); }
+.spec--pad-lg { padding: var(--sp-8); }
+.spec__cap { margin-top: var(--sp-4); }
+
+/* ---- HERO ---- */
+.hero { position: relative; margin-bottom: var(--sp-11); }
+.hero__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--seam); border: var(--bw) solid var(--rule); border-radius: var(--r-lg); overflow: hidden; background: var(--rule); }
+.hero__left { background: var(--hull); padding: var(--sp-10); display: flex; flex-direction: column; justify-content: center; }
+.hero__kicker { display: flex; align-items: center; gap: var(--sp-4); margin-bottom: var(--sp-6); }
+.hero h1 { font-size: var(--fs-4xl); font-weight: var(--fw-bold); line-height: 1.02; letter-spacing: -0.02em; }
+.hero h1 em { font-style: normal; color: var(--signal); }
+.hero__sub { margin-top: var(--sp-6); max-width: 52ch; color: var(--text-dim); font-size: var(--fs-md); line-height: var(--lh-normal); }
+.hero__readouts { display: flex; gap: var(--sp-9); margin-top: var(--sp-8); padding-top: var(--sp-7); border-top: var(--bw) solid var(--rule); }
+.hero__right { position: relative; min-height: 340px; background: var(--void); }
+
+/* ---- Color swatches ---- */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--sp-3); }
+.swatch { border: var(--bw) solid var(--rule); border-radius: var(--r-md); overflow: hidden; background: var(--hull); }
+.swatch__chip { height: 54px; border-bottom: var(--bw) solid var(--rule); }
+.swatch__meta { padding: var(--sp-3) var(--sp-4); }
+.swatch__name { font-size: var(--fs-tiny); color: var(--text); }
+.swatch__hex { font-family: var(--font-mono); font-size: var(--fs-micro); color: var(--text-faint); text-transform: uppercase; }
+
+/* ---- Type specimen ---- */
+.specimen { display: flex; flex-direction: column; gap: var(--sp-6); }
+.specimen__row { display: grid; grid-template-columns: 96px 1fr; gap: var(--sp-6); align-items: baseline; padding-bottom: var(--sp-5); border-bottom: var(--bw) solid var(--rule-faint); }
+.specimen__row .label { padding-top: var(--sp-2); }
+.type-display { font-family: var(--font-display); }
+.type-sans { font-family: var(--font-sans); }
+.type-mono { font-family: var(--font-mono); }
+
+/* ---- Spacing scale viz ---- */
+.spacescale { display: flex; flex-direction: column; gap: var(--sp-3); }
+.spacescale__row { display: grid; grid-template-columns: 64px 56px 1fr; gap: var(--sp-5); align-items: center; font-family: var(--font-mono); font-size: var(--fs-tiny); color: var(--text-faint); }
+.spacescale__bar { height: 12px; background: var(--signal-tint); border-left: 2px solid var(--signal); }
+
+/* ======================================================================== *
+   THE COMPOSED SCREEN — "Operations Console"
+   Demonstrates the system carrying a real, dense, multi-panel layout.
+   ======================================================================== */
+.console {
+  height: 640px;
+  display: grid;
+  grid-template-columns: 52px 236px 1fr 300px;
+  grid-template-rows: 1fr 200px;
+  gap: var(--seam);
+  background: var(--rule);
+  border: var(--bw) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.console__rail { grid-column: 1; grid-row: 1 / 3; }
+.console__nav  { grid-column: 2; grid-row: 1; }
+.console__view { grid-column: 3; grid-row: 1; }
+.console__side { grid-column: 4; grid-row: 1 / 3; overflow: auto; display: flex; flex-direction: column; }
+.console__dock { grid-column: 2 / 4; grid-row: 2; }
+.console .panel { border-radius: 0; border: none; box-shadow: none; }
+.console__view { display: grid; grid-template-rows: 1.5fr 1fr; gap: var(--seam); background: var(--rule); }
+
+.statgrid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--seam); background: var(--rule); border: var(--bw) solid var(--rule); border-radius: var(--r-md); overflow: hidden; }
+.statgrid > div { background: var(--hull); padding: var(--sp-5); }
+
+/* ---- Footer ---- */
+.foot { border-top: var(--bw) solid var(--rule); margin-top: var(--sp-12); padding: var(--sp-8) var(--sp-10); color: var(--text-faint); font-size: var(--fs-xs); display: flex; justify-content: space-between; gap: var(--sp-6); flex-wrap: wrap; }
+
+/* ---- Responsive: collapse to single column on narrow screens ---- */
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: 1fr; }
+  .toc { display: none; }
+  .hero__grid { grid-template-columns: 1fr; }
+  .console { grid-template-columns: 52px 1fr; grid-template-rows: auto; height: auto; }
+  .console__nav { display: none; }
+  .console__rail { grid-column: 1; grid-row: 1 / 4; }
+  .console__view { grid-column: 2; grid-row: 1; min-height: 320px; }
+  .console__side { grid-column: 2; grid-row: 2; }
+  .console__dock { grid-column: 2; grid-row: 3; }
+}
+@media (max-width: 720px) {
+  .content { padding: var(--sp-7) var(--sp-5); }
+  .cols-2, .cols-3, .cols-4 { grid-template-columns: 1fr; }
+  .hero__readouts { flex-wrap: wrap; gap: var(--sp-6); }
+}

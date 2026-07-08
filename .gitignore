@@ -1,0 +1,16 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.idea/
+.vscode/
+
+# Node / tooling (if added later)
+node_modules/
+dist/
+build/
+*.log
+.env
+.env.local

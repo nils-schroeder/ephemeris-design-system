@@ -1,0 +1,195 @@
+/* ============================================================================
+   EPHEMERIS — base.css
+   Reset, base element styling, keyframes, and a small utility set.
+   Depends on tokens.css.
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+* { margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--text);
+  background-color: var(--void);
+  /* Subtle depth: a cold vignette over the void + faint instrument grain */
+  background-image:
+    var(--grain),
+    radial-gradient(120% 90% at 50% -10%, #0E141D 0%, var(--void) 46%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv05' 1, 'ss01' 1;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+/* Numbers must always align in columns — tabular figures everywhere mono. */
+.mono, code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--track-tight);
+  color: var(--text);
+}
+
+a {
+  color: var(--signal);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease);
+}
+a:hover { color: var(--signal-bright); }
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button { cursor: pointer; }
+
+svg { display: block; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+hr {
+  border: none;
+  border-top: var(--bw) solid var(--rule);
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--text-on-signal);
+}
+
+/* Scrollbars — thin, machined, on-brand. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--rule-strong) transparent;
+}
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  border-radius: var(--r-pill);
+}
+*::-webkit-scrollbar-thumb:hover { background: #48566a; }
+
+/* Global focus discipline: keyboard focus is always visible and precise. */
+:focus { outline: none; }
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--r-sm);
+}
+
+/* ------------------------------------------------------------------------ *
+ * KEYFRAMES                                                                 *
+ * ------------------------------------------------------------------------ */
+
+/* Panels "boot" in — a quick, disciplined mount, staggered by the page. */
+@keyframes boot-in {
+  from { opacity: 0; transform: translateY(6px); clip-path: inset(0 0 100% 0); }
+  60%  { opacity: 1; clip-path: inset(0 0 0 0); }
+  to   { opacity: 1; transform: translateY(0);  clip-path: inset(0 0 0 0); }
+}
+
+/* A value just changed — flash once. Used for live tickers. */
+@keyframes tick-up {
+  0%   { color: var(--nominal); }
+  100% { color: inherit; }
+}
+@keyframes tick-down {
+  0%   { color: var(--critical); }
+  100% { color: inherit; }
+}
+
+/* The LIVE dot. */
+@keyframes pulse {
+  0%, 100% { opacity: 1;   box-shadow: 0 0 0 0 var(--nominal-line); }
+  50%      { opacity: 0.5; box-shadow: 0 0 0 4px transparent; }
+}
+
+/* Indeterminate progress sweep. */
+@keyframes sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(300%); }
+}
+
+/* Slow celestial rotation for viewport bodies. */
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes drift { to { background-position: -512px 0; } }
+
+/* Scan line traversing a viewport. */
+@keyframes scan { 0% { top: -2%; } 100% { top: 102%; } }
+
+/* Skeleton shimmer. */
+@keyframes shimmer { to { background-position: 200% 0; } }
+
+/* ------------------------------------------------------------------------ *
+ * UTILITIES — small, composable, sparingly used                            *
+ * ------------------------------------------------------------------------ */
+
+/* The signature label treatment: uppercase, tracked, faint — Saira signage. */
+.label {
+  font-family: var(--font-display);
+  font-size: var(--fs-micro);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--text-faint);
+  line-height: var(--lh-solid);
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1, 'zero' 1;
+  letter-spacing: -0.01em;
+}
+
+.u-dim   { color: var(--text-dim); }
+.u-faint { color: var(--text-faint); }
+.u-nominal  { color: var(--nominal); }
+.u-caution  { color: var(--caution); }
+.u-critical { color: var(--critical); }
+.u-info     { color: var(--info); }
+.u-signal   { color: var(--signal); }
+
+.u-row  { display: flex; align-items: center; }
+.u-col  { display: flex; flex-direction: column; }
+.u-gap-2 { gap: var(--sp-2); }
+.u-gap-3 { gap: var(--sp-3); }
+.u-gap-4 { gap: var(--sp-4); }
+.u-gap-6 { gap: var(--sp-6); }
+.u-grow { flex: 1 1 auto; }
+.u-right { margin-left: auto; }
+.u-wrap { flex-wrap: wrap; }
+.u-center { align-items: center; justify-content: center; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Respect the user. No motion means no motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
